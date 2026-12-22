@@ -1,0 +1,17 @@
+{
+  "name": "Shelfwise",
+  "short_name": "Shelfwise",
+  "description": "Find your next favorite book with an AI librarian that searches the catalog.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f0de",
+  "theme_color": "#f39237",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
