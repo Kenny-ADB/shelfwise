@@ -9,6 +9,39 @@ const isPlainRecord = (value) => {
   return prototype === Object.prototype || prototype === null;
 };
 
+const setLauncherVisible = (launcher, visible) => {
+  if (!launcher) return;
+  launcher.hidden = !visible;
+};
+
+const bindLauncher = (document, chat) => {
+  if (typeof document.getElementById !== 'function') return null;
+  const launcher = document.getElementById('chat-launcher');
+  if (!launcher || !launcher.dataset || typeof launcher.addEventListener !== 'function') return null;
+  if (launcher.dataset.chatBound === 'true') return launcher;
+  launcher.dataset.chatBound = 'true';
+
+  launcher.addEventListener('click', () => {
+    if (typeof chat.show !== 'function' || typeof chat.hide !== 'function') return;
+    const isOpen = typeof chat.hasAttribute === 'function' && chat.hasAttribute('open');
+    if (isOpen) chat.hide();
+    else chat.show();
+    if (typeof launcher.setAttribute === 'function') {
+      launcher.setAttribute('aria-expanded', String(!isOpen));
+    }
+  });
+
+  if (typeof chat.addEventListener === 'function') {
+    chat.addEventListener('aiconnect-toggle', (event) => {
+      if (typeof launcher.setAttribute === 'function') {
+        launcher.setAttribute('aria-expanded', String(Boolean(event?.detail?.open)));
+      }
+    });
+  }
+
+  return launcher;
+};
+
 export function selectSiteKey(config) {
   if (!isPlainRecord(config)) return null;
   const keys = Object.keys(config);
@@ -30,6 +63,8 @@ export function attachAiConnect({ document, config, tools } = {}) {
   const chat = document.getElementById('ai-chat');
   if (!chat || !chat.dataset) return { loaded: false, reason: 'missing-chat' };
   if (chat.dataset.aiConnect) {
+    const existingLauncher = typeof document.getElementById === 'function' ? document.getElementById('chat-launcher') : null;
+    if (chat.dataset.aiConnect === 'loaded') setLauncherVisible(existingLauncher, true);
     return { loaded: false, reason: 'already-loaded' };
   }
   if (!document.head || typeof document.head.appendChild !== 'function' || typeof document.createElement !== 'function') {
@@ -38,6 +73,7 @@ export function attachAiConnect({ document, config, tools } = {}) {
 
   chat.tools = tools;
   chat.dataset.aiConnect = 'loading';
+  const launcher = bindLauncher(document, chat);
 
   const script = document.createElement('script');
   script.src = AI_CONNECT_SCRIPT_URL;
@@ -45,9 +81,11 @@ export function attachAiConnect({ document, config, tools } = {}) {
   script.dataset.siteKey = siteKey;
   script.addEventListener('load', () => {
     chat.dataset.aiConnect = 'loaded';
+    setLauncherVisible(launcher, true);
   });
   script.addEventListener('error', () => {
     chat.dataset.aiConnect = 'failed';
+    setLauncherVisible(launcher, false);
   });
   document.head.appendChild(script);
 

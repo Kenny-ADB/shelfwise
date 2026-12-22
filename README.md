@@ -56,7 +56,8 @@ The root domain `https://kenny-adb.github.io/` also serves this site for TensorP
 ├── slices/
 │   ├── catalog/                books, search, recommendations, details, AI tools, tests
 │   ├── catalog-ui/             view model, DOM UI, styles, tests
-│   ├── ai-connect/             site key config, controlled AI Connect loader, tests
+│   ├── ai-connect/             site key config, controlled AI Connect loader, Chat launcher, tests
+│   ├── scroll-reveal/          once-per-load scroll reveal animations, tests
 │   └── static-host/            public allowlist, dist build, fail-closed HTTP server, tests
 └── .github/workflows/          CI and GitHub Pages deployment
 ```

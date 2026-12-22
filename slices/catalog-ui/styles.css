@@ -175,14 +175,6 @@ main {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 4px rgba(62, 45, 22, 0.06);
 }
 
-.eyebrow__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffc27a, var(--orange-deep));
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(120, 50, 0, 0.25);
-}
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
@@ -454,31 +446,6 @@ main {
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(62, 45, 22, 0.28), transparent 70%);
   filter: blur(4px);
-}
-
-.hero__note {
-  position: absolute;
-  right: 0;
-  bottom: 1%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid rgba(110, 86, 50, 0.26);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fffdf4 0%, #f1ebd4 100%);
-  color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(62, 45, 22, 0.14);
-}
-
-.hero__note-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #9be8bd, #2f9c61);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 0 4px rgba(83, 184, 124, 0.14);
 }
 
 .how {
@@ -1071,11 +1038,6 @@ code {
 
   .spine--deep {
     height: 226px;
-  }
-
-  .hero__note {
-    right: 2%;
-    bottom: -1%;
   }
 
   .modal__body {

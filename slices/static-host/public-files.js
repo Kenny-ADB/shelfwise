@@ -9,8 +9,11 @@ export const PUBLIC_FILES = Object.freeze([
   'slices/catalog-ui/styles.css',
   'slices/catalog-ui/view-model.js',
   'slices/catalog-ui/ui.js',
+  'slices/ai-connect/ai-connect.css',
   'slices/ai-connect/ai-connect.js',
   'slices/ai-connect/config.js',
+  'slices/scroll-reveal/scroll-reveal.css',
+  'slices/scroll-reveal/scroll-reveal.js',
 ]);
 
 const PUBLIC_FILE_SET = new Set(PUBLIC_FILES);

@@ -107,10 +107,60 @@ test('attachAiConnect mounts the exact allowlisted script once with validated ke
   assert.equal(fake.appended.length, 1);
 });
 
-test('attachAiConnect records a failed script load and stays closed', () => {
+test('attachAiConnect records a failed script load and keeps the custom launcher hidden', () => {
   const fake = createFakeDocument();
   assert.equal(attachAiConnect({ document: fake.document, config: { siteKey: VALID_KEY }, tools }).loaded, true);
   fake.listeners.get('error')?.();
   assert.equal(fake.chat.dataset.aiConnect, 'failed');
   assert.equal(attachAiConnect({ document: fake.document, config: { siteKey: VALID_KEY }, tools }).reason, 'already-loaded');
+});
+
+test('attachAiConnect binds the custom Chat launcher and syncs its open state', () => {
+  const fake = createFakeDocument();
+  let chatOpen = false;
+  const chatListeners = new Map();
+  fake.chat.hasAttribute = (name) => name === 'open' && chatOpen;
+  fake.chat.show = () => {
+    chatOpen = true;
+  };
+  fake.chat.hide = () => {
+    chatOpen = false;
+  };
+  fake.chat.addEventListener = (type, handler) => chatListeners.set(type, handler);
+
+  const launcherListeners = new Map();
+  const attributes = {};
+  const launcher = {
+    hidden: true,
+    dataset: {},
+    addEventListener(type, handler) {
+      launcherListeners.set(type, handler);
+    },
+    setAttribute(name, value) {
+      attributes[name] = value;
+    },
+  };
+  const originalGetElementById = fake.document.getElementById;
+  fake.document.getElementById = (id) => {
+    if (id === 'chat-launcher') return launcher;
+    return originalGetElementById.call(fake.document, id);
+  };
+
+  assert.equal(attachAiConnect({ document: fake.document, config: { siteKey: VALID_KEY }, tools }).loaded, true);
+  assert.equal(launcher.hidden, true);
+
+  fake.listeners.get('load')?.();
+  assert.equal(launcher.hidden, false);
+
+  launcherListeners.get('click')?.();
+  assert.equal(chatOpen, true);
+  assert.equal(attributes['aria-expanded'], 'true');
+  chatListeners.get('aiconnect-toggle')?.({ detail: { open: true } });
+  assert.equal(attributes['aria-expanded'], 'true');
+
+  launcherListeners.get('click')?.();
+  assert.equal(chatOpen, false);
+  assert.equal(attributes['aria-expanded'], 'false');
+  chatListeners.get('aiconnect-toggle')?.({ detail: { open: false } });
+  assert.equal(attributes['aria-expanded'], 'false');
 });
