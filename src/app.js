@@ -30,8 +30,22 @@ const escapeHtml = (value) => String(value)
   .replaceAll('"', '&quot;')
   .replaceAll("'", '&#39;');
 
+const luminance = (hex) => {
+  const value = Number.parseInt(hex.slice(1), 16);
+  const red = (value >> 16) & 255;
+  const green = (value >> 8) & 255;
+  const blue = value & 255;
+  return (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
+};
+
+const coverInk = (book) => {
+  if (book.ink) return book.ink;
+  const average = book.colors.reduce((total, color) => total + luminance(color), 0) / book.colors.length;
+  return average > 0.6 ? '#2f261d' : '#fffaf2';
+};
+
 const coverMarkup = (book, size = 'card') => `
-  <div class="book-cover book-cover--${size}" style="--cover-a: ${book.colors[0]}; --cover-b: ${book.colors[1]};">
+  <div class="book-cover book-cover--${size}" style="--cover-a: ${book.colors[0]}; --cover-b: ${book.colors[1]}; --cover-ink: ${coverInk(book)};">
     <span class="book-cover__genre">${escapeHtml(book.genres[0])}</span>
     <span class="book-cover__title">${escapeHtml(book.title)}</span>
     <span class="book-cover__author">${escapeHtml(book.author)}</span>

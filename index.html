@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Shelfwise is an open-source book catalog with an AI librarian powered by TensorPass AI Connect." />
-    <meta name="theme-color" content="#f6f0e6" />
+    <meta name="theme-color" content="#f4f0de" />
     <title>Shelfwise — a book catalog with an AI librarian</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="config.js"></script>
@@ -16,9 +16,9 @@
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Shelfwise home">
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <path d="M6 6.5h8.2c1.6 0 2.8 1.2 2.8 2.8V26c-.7-1.1-1.9-1.8-3.4-1.8H6V6.5Z" fill="currentColor" opacity=".9" />
-            <path d="M26 6.5h-5.2c-1.6 0-2.8 1.2-2.8 2.8V26c.7-1.1 1.9-1.8 3.4-1.8H26V6.5Z" fill="currentColor" opacity=".55" />
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M6 6.5h8.2c1.6 0 2.8 1.2 2.8 2.8V26c-.7-1.1-1.9-1.8-3.4-1.8H6V6.5Z" fill="currentColor" opacity=".92" />
+            <path d="M26 6.5h-5.2c-1.6 0-2.8 1.2-2.8 2.8V26c.7-1.1 1.9-1.8 3.4-1.8H26V6.5Z" fill="currentColor" opacity=".58" />
           </svg>
         </span>
         <span>Shelfwise</span>
@@ -33,7 +33,7 @@
     <main id="top">
       <section class="hero">
         <div class="hero__copy">
-          <p class="eyebrow">Open-source demo · Powered by TensorPass AI Connect</p>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Open-source demo · TensorPass AI Connect</p>
           <h1>Find your next favorite <em>book.</em></h1>
           <p class="hero__lead">
             A hand-picked shelf of eighteen books with an AI librarian that searches the catalog for you.
@@ -60,19 +60,17 @@
         </div>
 
         <div class="hero__art" aria-hidden="true">
-          <div class="hero__glow"></div>
-          <div class="hero__book hero__book--back">
-            <span>Sci-Fi</span>
-            <strong>Dune</strong>
-          </div>
-          <div class="hero__book hero__book--mid">
-            <span>Fantasy</span>
-            <strong>Circe</strong>
-          </div>
-          <div class="hero__book hero__book--front">
-            <span>Cozy</span>
-            <strong>Piranesi</strong>
-            <small>Susanna Clarke</small>
+          <div class="shelf-scene">
+            <div class="shelf-scene__halo"></div>
+            <div class="shelf-scene__books">
+              <div class="spine spine--cyan"><span>Piranesi</span></div>
+              <div class="spine spine--mint"><span>Circe</span></div>
+              <div class="spine spine--cream"><span>Gilead</span></div>
+              <div class="spine spine--orange"><span>Dune</span><i class="spine__ribbon"></i></div>
+              <div class="spine spine--deep"><span>Klara</span></div>
+            </div>
+            <div class="shelf-scene__plank"></div>
+            <div class="shelf-scene__shadow"></div>
           </div>
           <div class="hero__note">
             <span class="hero__note-dot"></span>

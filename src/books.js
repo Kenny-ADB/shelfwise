@@ -9,7 +9,7 @@ export const BOOKS = [
     pages: 272,
     rating: 4.5,
     tags: ['cozy', 'magical', 'short'],
-    colors: ['#2f5d62', '#a8dadc'],
+    colors: ['#7fd5ee', '#3f9fbd'],
     blurb: 'A gentle, labyrinthine tale about a man who maps an infinite house and uncovers what he has forgotten.',
   },
   {
@@ -22,7 +22,7 @@ export const BOOKS = [
     pages: 247,
     rating: 4.4,
     tags: ['family', 'slow', 'beautiful-prose'],
-    colors: ['#8d6e63', '#ffecb3'],
+    colors: ['#bfe4df', '#7abbb3'],
     blurb: 'An aging father writes a long letter to his young son, tracing grace, memory and ordinary wonder.',
   },
   {
@@ -35,7 +35,7 @@ export const BOOKS = [
     pages: 310,
     rating: 4.7,
     tags: ['classic', 'quest', 'comfort-read'],
-    colors: ['#3e5c3a', '#d4c17f'],
+    colors: ['#f4efd9', '#cfc59f'],
     blurb: 'A home-loving hobbit is swept into a quest across Middle-earth with a wizard and thirteen dwarves.',
   },
   {
@@ -48,7 +48,7 @@ export const BOOKS = [
     pages: 496,
     rating: 4.8,
     tags: ['science', 'space', 'friendship'],
-    colors: ['#1b2a41', '#f2c14e'],
+    colors: ['#ffb25c', '#ef7e18'],
     blurb: 'A lone astronaut wakes with amnesia on a spaceship and must solve an interstellar puzzle to save Earth.',
   },
   {
@@ -61,7 +61,7 @@ export const BOOKS = [
     pages: 396,
     rating: 4.5,
     tags: ['found-family', 'feel-good', 'magical'],
-    colors: ['#2a6f97', '#f7c59f'],
+    colors: ['#ff8f3b', '#cf5600'],
     blurb: 'A by-the-book caseworker is sent to inspect an unusual orphanage and finds an unexpected family.',
   },
   {
@@ -74,7 +74,7 @@ export const BOOKS = [
     pages: 303,
     rating: 4.3,
     tags: ['ai', 'quiet', 'character-driven'],
-    colors: ['#e8b03f', '#556b8d'],
+    colors: ['#7fd5ee', '#3f9fbd'],
     blurb: 'An artificial friend watches the world from a shop window and learns what love and loyalty ask of her.',
   },
   {
@@ -87,7 +87,7 @@ export const BOOKS = [
     pages: 382,
     rating: 4.4,
     tags: ['cozy-mystery', 'friendship', 'page-turner'],
-    colors: ['#7b2d26', '#f4d58d'],
+    colors: ['#bfe4df', '#7abbb3'],
     blurb: 'Four sharp retirees in a peaceful village meet weekly to solve cold cases until a real murder lands on their table.',
   },
   {
@@ -100,7 +100,7 @@ export const BOOKS = [
     pages: 352,
     rating: 4.6,
     tags: ['true-story', 'resilience', 'family'],
-    colors: ['#37474f', '#cfd8dc'],
+    colors: ['#f4efd9', '#cfc59f'],
     blurb: 'A woman raised in a strict survivalist family recounts her difficult path from the junkyard to Cambridge.',
   },
   {
@@ -113,7 +113,7 @@ export const BOOKS = [
     pages: 464,
     rating: 4.5,
     tags: ['history', 'anthropology', 'ideas'],
-    colors: ['#6d4c41', '#e6c9a8'],
+    colors: ['#ffb25c', '#ef7e18'],
     blurb: 'A sweeping, provocative history of how Homo sapiens came to shape the planet through stories and cooperation.',
   },
   {
@@ -126,7 +126,7 @@ export const BOOKS = [
     pages: 320,
     rating: 4.6,
     tags: ['habits', 'productivity', 'actionable'],
-    colors: ['#f4f1de', '#3d405b'],
+    colors: ['#ff8f3b', '#cf5600'],
     blurb: 'A clear, practical guide to building small routines that compound into meaningful change.',
   },
   {
@@ -139,7 +139,7 @@ export const BOOKS = [
     pages: 208,
     rating: 4.2,
     tags: ['journey', 'short', 'fable'],
-    colors: ['#c47f2c', '#ffe8a3'],
+    colors: ['#7fd5ee', '#3f9fbd'],
     blurb: 'A shepherd boy travels from Spain to Egypt in search of treasure and discovers what he was seeking all along.',
   },
   {
@@ -152,7 +152,7 @@ export const BOOKS = [
     pages: 393,
     rating: 4.6,
     tags: ['myth', 'witchcraft', 'character-driven'],
-    colors: ['#8c1c13', '#d4a373'],
+    colors: ['#bfe4df', '#7abbb3'],
     blurb: 'The banished daughter of a sun god hones her craft and carves out a place among gods and mortals.',
   },
   {
@@ -165,7 +165,7 @@ export const BOOKS = [
     pages: 304,
     rating: 4.3,
     tags: ['second-chances', 'life', 'accessible'],
-    colors: ['#243b6b', '#f6bd60'],
+    colors: ['#f4efd9', '#cfc59f'],
     blurb: 'Between life and death, a woman browses shelves of alternate lives and asks what makes one worth living.',
   },
   {
@@ -178,7 +178,7 @@ export const BOOKS = [
     pages: 658,
     rating: 4.5,
     tags: ['desert', 'world-building', 'classic'],
-    colors: ['#b5651d', '#ffe0b2'],
+    colors: ['#ffb25c', '#ef7e18'],
     blurb: 'A young heir enters the brutal politics of a desert world that controls the most valuable substance in the galaxy.',
   },
   {
@@ -191,7 +191,7 @@ export const BOOKS = [
     pages: 336,
     rating: 4.4,
     tags: ['psychological', 'page-turner', 'twist'],
-    colors: ['#1f1f1f', '#b8860b'],
+    colors: ['#ff8f3b', '#cf5600'],
     blurb: 'A painter shoots her husband and never speaks again; a therapist becomes obsessed with uncovering why.',
   },
   {
@@ -204,7 +204,7 @@ export const BOOKS = [
     pages: 408,
     rating: 4.7,
     tags: ['ecology', 'indigenous-knowledge', 'essays'],
-    colors: ['#4f772d', '#e9edc9'],
+    colors: ['#7fd5ee', '#3f9fbd'],
     blurb: 'A botanist blends science and Indigenous wisdom into essays about reciprocity between people and the living world.',
   },
   {
@@ -217,7 +217,7 @@ export const BOOKS = [
     pages: 416,
     rating: 4.4,
     tags: ['friendship', 'gaming', 'ambition'],
-    colors: ['#5a189a', '#f0a6ca'],
+    colors: ['#bfe4df', '#7abbb3'],
     blurb: 'Two friends build a game studio together and navigate ambition, love and the long shadow of a shared childhood.',
   },
   {
@@ -230,7 +230,7 @@ export const BOOKS = [
     pages: 96,
     rating: 4.7,
     tags: ['short', 'classic', 'philosophical'],
-    colors: ['#1d4e89', '#ffd166'],
+    colors: ['#f4efd9', '#cfc59f'],
     blurb: 'A pilot stranded in the desert meets a small traveller who shares what he learned about love, loss and wonder.',
   },
 ];
