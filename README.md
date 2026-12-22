@@ -2,15 +2,15 @@
 
 An open-source book catalog with an AI librarian powered by [TensorPass AI Connect](https://github.com/tensorpass/aiconnect).
 
-Browse eighteen curated books, filter them by genre or mood, and open the chat bubble in the bottom-right corner for a recommendation. The model calls this project's own tools (`search_books`, `recommend_books`, `get_book_details`) before it answers, so it only recommends books that exist in the catalog. Answers run on the visitor's own AI account: this site holds no provider key and pays nothing per answer.
+Browse eighteen curated books, filter them by genre or mood, and open the chat bubble in the bottom-right corner for a recommendation. The model calls this project's own allowlisted tools (`search_books`, `recommend_books`, `get_book_details`) before it answers. Answers run on the visitor's own AI account: this site holds no provider key and pays nothing per answer.
 
 ## Features
 
-- Static HTML, CSS and vanilla JavaScript with no build step and no dependencies.
+- Static HTML, CSS and vanilla JavaScript with no build step and no runtime dependencies.
 - A responsive catalog with live text search, genre filters, sorting and a details dialog.
-- Three local tools wired into `<aiconnect-chat>` through the Web Components `tools` property.
-- Unit tests for the catalog search and tool layer using `node --test`.
-- A tiny zero-dependency static server for local development.
+- Three local tools wired into `<aiconnect-chat>` through the AI Connect Web Components `tools` property.
+- VSA slices documented in [`MAP.md`](MAP.md) and validated in CI with `npm run slices:check -- --strict`.
+- Default-deny controls for the browser modules, AI tools, local static server and GitHub Pages artifact; evidence is in [`docs/default-deny.md`](docs/default-deny.md).
 
 ## Run locally
 
@@ -18,64 +18,52 @@ Browse eighteen curated books, filter them by genre or mood, and open the chat b
 npm start
 ```
 
-Open http://localhost:5173.
+`npm start` builds the explicit public allowlist into `dist/` and serves it at http://localhost:5173 with fixed security headers, allowlisted routes and `GET`/`HEAD` only.
 
 To try the AI chat with AI Wallet, install [AI Wallet](https://tensorpass.app/wallet), connect an AI account, and open the page in Chrome, Edge, Brave, Opera or Firefox. Inside an editor preview frame, open the page in its own tab so the wallet can reach it.
 
-## Add a TensorPass site key
+## Test and verify
 
-A site key is optional. It enables free answers (3 per visitor per 24 hours), Sign in with TensorPass, Explore and the connector for sites without the wallet extension.
-
-1. Sign in at https://plan.tensorpass.app/sites and create a key for `localhost` and your production domain.
-2. Put the key in `config.js`:
-
-```js
-window.SHELFWISE_CONFIG = {
-  siteKey: 'tpk_...',
-};
+```bash
+npm test
+npm run slices:check -- --strict
+npm run build
 ```
 
-The key is public and belongs in the page's code. The page loads the AI Connect elements script from jsDelivr with that key as `data-site-key`.
+- `npm test` runs the slice tests, including denial cases for catalog input, UI input, AI Connect configuration and the local HTTP server.
+- `npm run slices:check -- --strict` validates `MAP.md` against the slices on disk and resolves every dependency.
+- `npm run build` copies only the files declared in `slices/static-host/public-files.js` into `dist/`.
 
-## How the AI Connect integration works
+## TensorPass site key
 
-`index.html` renders the `<aiconnect-chat>` popup. `src/app.js` assigns an object with `listTools()` and `callTool(name, args)` to the element's `tools` property before injecting the AI Connect elements script, as documented in the AI Connect Web Components guide. The popup supplies its own floating button, connect window, conversation UI and tool-call cards.
+The site key lives in `slices/ai-connect/config.js`. It is public and is validated at runtime against `tpk_...` format before AI Connect is loaded. A missing or malformed key fails closed and does not inject the external script.
 
-The system prompt tells the model to search the catalog before recommending and to answer in the visitor's language.
-
-### Tools
-
-| Tool | What it does |
-| --- | --- |
-| `search_books` | Filters by query, genre, mood, maximum pages and minimum rating. |
-| `recommend_books` | Returns up to five matches with a short reason for each pick. |
-| `get_book_details` | Looks up one book by id or exact title. |
+The root domain `https://kenny-adb.github.io/` also serves this site for TensorPass domain verification, with `/.well-known/tensorpass-site.txt` hosted from the separate `Kenny-ADB.github.io` repository.
 
 ## Project structure
 
 ```text
 .
-├── index.html            page shell and <aiconnect-chat> element
-├── styles.css            catalog, modal and responsive styles
-├── config.js             optional TensorPass site key
-├── server.mjs            zero-dependency local static server
-├── src/
-│   ├── app.js            catalog UI, filters and AI Connect loader
-│   ├── books.js          catalog dataset
-│   └── tools.js          search, recommendations and tool definitions
-└── tests/
-    └── tools.test.js     node --test suite for the tool layer
-```
-
-## Tests
-
-```bash
-npm test
+├── index.html                  page shell and <aiconnect-chat> element
+├── main.js                     composition root
+├── MAP.md                      slice map (single mapped source of truth)
+├── manifest.webmanifest        PWA manifest
+├── icon.png                    app icon
+├── scripts/
+│   └── check-slices.mjs        MAP.md validator for slices:check
+├── docs/
+│   └── default-deny.md         default-deny evidence and allowlists
+├── slices/
+│   ├── catalog/                books, search, recommendations, details, AI tools, tests
+│   ├── catalog-ui/             view model, DOM UI, styles, tests
+│   ├── ai-connect/             site key config, controlled AI Connect loader, tests
+│   └── static-host/            public allowlist, dist build, fail-closed HTTP server, tests
+└── .github/workflows/          CI and GitHub Pages deployment
 ```
 
 ## Deploying
 
-The page is fully static, so it works on GitHub Pages, Netlify, Cloudflare Pages or any static host. If you deploy under a subpath, keep the relative paths in `index.html` and `src/app.js` intact.
+Pushes to `main` run CI and deploy the allowlisted `dist/` artifact to GitHub Pages via `.github/workflows/pages.yml`. Pull requests run the same verification in `.github/workflows/ci.yml`.
 
 ## License
 
