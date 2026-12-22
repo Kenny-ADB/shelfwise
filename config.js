@@ -1,3 +1,3 @@
 window.SHELFWISE_CONFIG = {
-  siteKey: '',
+  siteKey: 'tpk_OnQuxDxPMIBBkeyEJfoTf2AI',
 };
